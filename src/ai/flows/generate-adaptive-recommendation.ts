@@ -25,6 +25,8 @@ const AdaptiveRecommendationInputSchema = z.object({
   pestDiseasePredictionSummary: z.string().optional().describe('A summary of the latest pest and disease risk predictions for the farm\'s crops, including risk levels and potential types.'),
   riskAssessmentSummary: z.string().optional().describe('A summary of the overall risk assessment for the farm (e.g., drought probability, pest probability, market volatility, overall risk level).'),
   notes: z.string().optional().describe('Any additional notes or specific concerns from the farmer that should be considered.'),
+  climateAlerts: z.array(z.string()).optional().describe('A list of climate-related alerts for the farm.'),
+  pestWarnings: z.array(z.string()).optional().describe('A list of pest and disease warnings for the farm.'),
 });
 
 export type AdaptiveRecommendationInput = z.infer<typeof AdaptiveRecommendationInputSchema>;
@@ -40,7 +42,7 @@ const AdaptiveRecommendationTypeSchema = z.enum([
 ]);
 
 const AdaptiveRecommendationSchema = z.object({
-  recommendationType: AdaptiveRecommendationTypeTypeSchema.describe('The type of agricultural recommendation being given.'),
+  recommendationType: AdaptiveRecommendationTypeSchema.describe('The type of agricultural recommendation being given.'),
   cropName: z.string().optional().describe('The name of the specific crop this recommendation applies to, if relevant.'),
   reason: z.string().describe('The detailed reason and justification for this recommendation, explaining why it is suggested based on the provided farm data.'),
 });

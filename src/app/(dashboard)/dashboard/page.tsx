@@ -79,7 +79,7 @@ export default function DashboardPage() {
                     <Badge variant="destructive" className="px-2 py-0.5 text-xs">{dashboardData.climateAlerts.length + dashboardData.pestWarnings.length}</Badge>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{(dashboardData.climateAlerts.length > 0) ? "Climate & Pest" : "None"}</div>
+                    <div className="text-2xl font-bold">{(dashboardData.climateAlerts.length > 0 || dashboardData.pestWarnings.length > 0) ? "Climate & Pest" : "None"}</div>
                      <p className="text-xs text-muted-foreground">
                       Review warnings and recommendations
                     </p>
@@ -112,18 +112,25 @@ export default function DashboardPage() {
                     <CardDescription>Immediate items requiring your attention.</CardDescription>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                     <div>
-                        <h4 className="font-semibold mb-2 flex items-center gap-2"><Thermometer className="text-red-500" />Climate Alerts</h4>
-                        <ul className="space-y-2 text-sm text-muted-foreground">
-                           {dashboardData.climateAlerts.map((alert, i) => <li key={i} className="flex items-start gap-2"><CloudDrizzle className="w-4 h-4 mt-0.5 shrink-0"/><span>{alert}</span></li>)}
-                        </ul>
-                     </div>
-                     <div>
-                        <h4 className="font-semibold mb-2 flex items-center gap-2"><Bug className="text-amber-600"/>Pest & Disease Warnings</h4>
-                         <ul className="space-y-2 text-sm text-muted-foreground">
-                           {dashboardData.pestWarnings.map((warning, i) => <li key={i} className="flex items-start gap-2"><ShieldAlert className="w-4 h-4 mt-0.5 shrink-0"/><span>{warning}</span></li>)}
-                        </ul>
-                     </div>
+                     {dashboardData.climateAlerts.length > 0 && (
+                       <div>
+                          <h4 className="font-semibold mb-2 flex items-center gap-2"><Thermometer className="text-red-500" />Climate Alerts</h4>
+                          <ul className="space-y-2 text-sm text-muted-foreground">
+                             {dashboardData.climateAlerts.map((alert, i) => <li key={i} className="flex items-start gap-2"><CloudDrizzle className="w-4 h-4 mt-0.5 shrink-0"/><span>{alert}</span></li>)}
+                          </ul>
+                       </div>
+                     )}
+                     {dashboardData.pestWarnings.length > 0 && (
+                       <div>
+                          <h4 className="font-semibold mb-2 flex items-center gap-2"><Bug className="text-amber-600"/>Pest & Disease Warnings</h4>
+                           <ul className="space-y-2 text-sm text-muted-foreground">
+                             {dashboardData.pestWarnings.map((warning, i) => <li key={i} className="flex items-start gap-2"><ShieldAlert className="w-4 h-4 mt-0.5 shrink-0"/><span>{warning}</span></li>)}
+                          </ul>
+                       </div>
+                     )}
+                     {dashboardData.climateAlerts.length === 0 && dashboardData.pestWarnings.length === 0 && (
+                        <p className="text-sm text-muted-foreground">No active alerts at the moment.</p>
+                     )}
                   </CardContent>
                 </Card>
                  <Card className="lg:col-span-4">

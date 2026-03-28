@@ -1,4 +1,4 @@
-import type { Farmer, Farm, DashboardOutput, AdaptiveRecommendation, YieldPrediction } from '@/lib/types';
+import type { Farmer, Farm, DashboardOutput, AdaptiveRecommendation, YieldPrediction, ProvincialWeather } from '@/lib/types';
 import { Language, LiteracyLevel, SoilType, IrrigationMethod, RecommendationType, OverallRiskLevel } from '@/lib/types';
 
 const thandiMokoena: Omit<Farmer, 'farms'> = {
@@ -141,3 +141,46 @@ export const mockRiskAssessment = {
     generatedAt: new Date().toISOString(),
   }
 };
+
+export const mockProvincialWeather: ProvincialWeather[] = [
+  {
+    province: 'Gauteng',
+    temperature: 23,
+    rainfall: 2,
+    humidity: 60,
+    wind: 12,
+    updatedAt: '2026-03-28',
+  },
+  {
+    province: 'KwaZulu-Natal',
+    temperature: 27,
+    rainfall: 8,
+    humidity: 75,
+    wind: 9,
+    updatedAt: '2026-03-28',
+  },
+  {
+    province: 'Western Cape',
+    temperature: 19,
+    rainfall: 0,
+    humidity: 55,
+    wind: 20,
+    updatedAt: '2026-03-28',
+  },
+  {
+    province: 'Free State',
+    temperature: 21,
+    rainfall: 1,
+    humidity: 50,
+    wind: 15,
+    updatedAt: '2026-03-28',
+  },
+  {
+    province: 'Eastern Cape',
+    temperature: 22,
+    rainfall: 3,
+    humidity: 65,
+    wind: 10,
+    updatedAt: '2026-03-28',
+  },
+];

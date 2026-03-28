@@ -199,3 +199,12 @@ export type DashboardOutput = {
   seasonalPlan?: string;
   generatedAt: string; // ISO DateTime
 };
+
+export type ProvincialWeather = {
+  province: string;
+  temperature: number;
+  rainfall: number;
+  humidity: number;
+  wind: number;
+  updatedAt: string;
+};

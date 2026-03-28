@@ -20,6 +20,7 @@ import {
   LifeBuoy,
   Settings,
   FlaskConical,
+  CloudSun,
 } from "lucide-react";
 import Link from "next/link";
 import { Separator } from "../ui/separator";
@@ -32,6 +33,7 @@ const menuItems = [
   { href: "/soil-analysis", label: "Soil Analysis", icon: FlaskConical },
   { href: "/data-portal", label: "Data Portal", icon: Database },
   { href: "/predictions", label: "Predictions", icon: BrainCircuit },
+  { href: "/weather", label: "Weather", icon: CloudSun },
   { href: "/feedback", label: "Feedback", icon: MessageSquare },
 ];
 

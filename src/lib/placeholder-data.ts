@@ -144,46 +144,85 @@ export const mockRiskAssessment = {
   }
 };
 
+// Helper to create dates for the next 7 days
+const createForecastDates = () => {
+    const dates = [];
+    const today = new Date('2026-03-29T12:00:00.000Z'); // Use a fixed start date
+    for (let i = 0; i < 7; i++) {
+        const nextDay = new Date(today);
+        nextDay.setDate(today.getDate() + i);
+        dates.push(nextDay.toISOString().split('T')[0]); // 'YYYY-MM-DD'
+    }
+    return dates;
+};
+
+const forecastDates = createForecastDates();
+
 export const mockProvincialWeather: ProvincialWeather[] = [
   {
     province: 'Gauteng',
-    temperature: 23,
-    rainfall: 2,
-    humidity: 60,
-    wind: 12,
-    updatedAt: '2026-03-28',
+    updatedAt: new Date('2026-03-28T10:00:00.000Z').toISOString(),
+    forecast: [
+      { date: forecastDates[0], condition: 'Partly Cloudy', temperature: 24, rainfall: 2, humidity: 60, wind: 15 },
+      { date: forecastDates[1], condition: 'Rainy', temperature: 22, rainfall: 10, humidity: 75, wind: 18 },
+      { date: forecastDates[2], condition: 'Sunny', temperature: 26, rainfall: 0, humidity: 55, wind: 12 },
+      { date: forecastDates[3], condition: 'Sunny', temperature: 27, rainfall: 0, humidity: 50, wind: 10 },
+      { date: forecastDates[4], condition: 'Partly Cloudy', temperature: 25, rainfall: 1, humidity: 58, wind: 14 },
+      { date: forecastDates[5], condition: 'Rainy', temperature: 23, rainfall: 8, humidity: 70, wind: 20 },
+      { date: forecastDates[6], condition: 'Cloudy', temperature: 22, rainfall: 4, humidity: 68, wind: 16 },
+    ],
   },
   {
     province: 'KwaZulu-Natal',
-    temperature: 27,
-    rainfall: 8,
-    humidity: 75,
-    wind: 9,
-    updatedAt: '2026-03-28',
+    updatedAt: new Date('2026-03-28T10:00:00.000Z').toISOString(),
+    forecast: [
+      { date: forecastDates[0], condition: 'Rainy', temperature: 27, rainfall: 15, humidity: 80, wind: 12 },
+      { date: forecastDates[1], condition: 'Rainy', temperature: 26, rainfall: 20, humidity: 85, wind: 15 },
+      { date: forecastDates[2], condition: 'Partly Cloudy', temperature: 28, rainfall: 5, humidity: 78, wind: 10 },
+      { date: forecastDates[3], condition: 'Sunny', temperature: 29, rainfall: 0, humidity: 72, wind: 8 },
+      { date: forecastDates[4], condition: 'Partly Cloudy', temperature: 28, rainfall: 2, humidity: 75, wind: 11 },
+      { date: forecastDates[5], condition: 'Rainy', temperature: 26, rainfall: 12, humidity: 82, wind: 14 },
+      { date: forecastDates[6], condition: 'Rainy', temperature: 25, rainfall: 18, humidity: 88, wind: 16 },
+    ],
   },
   {
     province: 'Western Cape',
-    temperature: 19,
-    rainfall: 0,
-    humidity: 55,
-    wind: 20,
-    updatedAt: '2026-03-28',
+    updatedAt: new Date('2026-03-28T10:00:00.000Z').toISOString(),
+    forecast: [
+      { date: forecastDates[0], condition: 'Sunny', temperature: 22, rainfall: 0, humidity: 50, wind: 25 },
+      { date: forecastDates[1], condition: 'Sunny', temperature: 23, rainfall: 0, humidity: 48, wind: 22 },
+      { date: forecastDates[2], condition: 'Partly Cloudy', temperature: 21, rainfall: 1, humidity: 55, wind: 18 },
+      { date: forecastDates[3], condition: 'Rainy', temperature: 19, rainfall: 8, humidity: 65, wind: 28 },
+      { date: forecastDates[4], condition: 'Rainy', temperature: 18, rainfall: 12, humidity: 70, wind: 30 },
+      { date: forecastDates[5], condition: 'Partly Cloudy', temperature: 20, rainfall: 3, humidity: 60, wind: 20 },
+      { date: forecastDates[6], condition: 'Sunny', temperature: 22, rainfall: 0, humidity: 52, wind: 15 },
+    ],
   },
-  {
+    {
     province: 'Free State',
-    temperature: 21,
-    rainfall: 1,
-    humidity: 50,
-    wind: 15,
-    updatedAt: '2026-03-28',
+    updatedAt: new Date('2026-03-28T10:00:00.000Z').toISOString(),
+    forecast: [
+      { date: forecastDates[0], condition: 'Sunny', temperature: 25, rainfall: 0, humidity: 45, wind: 20 },
+      { date: forecastDates[1], condition: 'Partly Cloudy', temperature: 24, rainfall: 1, humidity: 50, wind: 22 },
+      { date: forecastDates[2], condition: 'Sunny', temperature: 26, rainfall: 0, humidity: 42, wind: 18 },
+      { date: forecastDates[3], condition: 'Sunny', temperature: 28, rainfall: 0, humidity: 40, wind: 15 },
+      { date: forecastDates[4], condition: 'Cloudy', temperature: 26, rainfall: 3, humidity: 55, wind: 17 },
+      { date: forecastDates[5], condition: 'Rainy', temperature: 22, rainfall: 10, humidity: 65, wind: 25 },
+      { date: forecastDates[6], condition: 'Partly Cloudy', temperature: 23, rainfall: 2, humidity: 60, wind: 19 },
+    ],
   },
   {
     province: 'Eastern Cape',
-    temperature: 22,
-    rainfall: 3,
-    humidity: 65,
-    wind: 10,
-    updatedAt: '2026-03-28',
+    updatedAt: new Date('2026-03-28T10:00:00.000Z').toISOString(),
+    forecast: [
+        { date: forecastDates[0], condition: 'Partly Cloudy', temperature: 23, rainfall: 3, humidity: 70, wind: 14 },
+        { date: forecastDates[1], condition: 'Rainy', temperature: 21, rainfall: 12, humidity: 78, wind: 16 },
+        { date: forecastDates[2], condition: 'Partly Cloudy', temperature: 24, rainfall: 4, humidity: 72, wind: 12 },
+        { date: forecastDates[3], condition: 'Sunny', temperature: 25, rainfall: 0, humidity: 65, wind: 10 },
+        { date: forecastDates[4], condition: 'Sunny', temperature: 26, rainfall: 0, humidity: 62, wind: 11 },
+        { date: forecastDates[5], condition: 'Rainy', temperature: 22, rainfall: 9, humidity: 75, wind: 18 },
+        { date: forecastDates[6], condition: 'Cloudy', temperature: 21, rainfall: 6, humidity: 77, wind: 15 },
+    ],
   },
 ];
 

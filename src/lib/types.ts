@@ -201,11 +201,17 @@ export type DashboardOutput = {
   generatedAt: string; // ISO DateTime
 };
 
-export type ProvincialWeather = {
-  province: string;
+export type DailyForecast = {
+  date: string;
+  condition: 'Sunny' | 'Partly Cloudy' | 'Cloudy' | 'Rainy';
   temperature: number;
   rainfall: number;
   humidity: number;
   wind: number;
+};
+
+export type ProvincialWeather = {
+  province: string;
   updatedAt: string;
+  forecast: DailyForecast[];
 };

@@ -10,7 +10,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const AnalyzeSoilInputSchema = z.object({
+const AnalyzeSoilInputSchema = z.object({
   photoDataUri: z
     .string()
     .describe(
@@ -19,7 +19,7 @@ export const AnalyzeSoilInputSchema = z.object({
 });
 export type AnalyzeSoilInput = z.infer<typeof AnalyzeSoilInputSchema>;
 
-export const AnalyzeSoilOutputSchema = z.object({
+const AnalyzeSoilOutputSchema = z.object({
   suitability: z.string().describe('A detailed analysis of the soil\'s suitability for farming, including its texture, structure, and potential nutrient content.'),
   soilType: z.string().describe('The identified soil type (e.g., CLAY, SANDY, LOAM, etc.).'),
   recommendations: z.array(z.string()).describe('A list of actionable recommendations for improving the soil or crops that would grow well in it.'),

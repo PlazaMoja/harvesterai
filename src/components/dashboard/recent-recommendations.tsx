@@ -20,12 +20,12 @@ const recommendationIcons: Record<RecommendationType, React.ElementType> = {
 
 const recommendationColors: Record<RecommendationType, string> = {
   [RecommendationType.CROP_SWAP]: "bg-secondary text-secondary-foreground",
-  [RecommendationType.INTERVENTION]: "bg-accent/20 text-accent",
+  [RecommendationType.INTERVENTION]: "bg-accent/20 text-accent-foreground",
   [RecommendationType.PLANTING_ADJUSTMENT]: "bg-primary/20 text-primary",
-  [RecommendationType.IRRIGATION_CHANGE]: "bg-secondary text-secondary-foreground",
-  [RecommendationType.FERTILIZER_APPLICATION]: "bg-secondary text-secondary-foreground",
+  [RecommendationType.IRRIGATION_CHANGE]: "bg-blue-500/20 text-blue-600",
+  [RecommendationType.FERTILIZER_APPLICATION]: "bg-orange-500/20 text-orange-600",
   [RecommendationType.PEST_CONTROL]: "bg-destructive/20 text-destructive",
-  [RecommendationType.HARVEST_TIMING]: "bg-accent/20 text-accent",
+  [RecommendationType.HARVEST_TIMING]: "bg-green-500/20 text-green-600",
 };
 
 

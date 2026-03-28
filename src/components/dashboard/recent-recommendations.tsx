@@ -19,13 +19,13 @@ const recommendationIcons: Record<RecommendationType, React.ElementType> = {
 };
 
 const recommendationColors: Record<RecommendationType, string> = {
-  [RecommendationType.CROP_SWAP]: "bg-blue-100 text-blue-800",
-  [RecommendationType.INTERVENTION]: "bg-yellow-100 text-yellow-800",
-  [RecommendationType.PLANTING_ADJUSTMENT]: "bg-green-100 text-green-800",
-  [RecommendationType.IRRIGATION_CHANGE]: "bg-cyan-100 text-cyan-800",
-  [RecommendationType.FERTILIZER_APPLICATION]: "bg-purple-100 text-purple-800",
-  [RecommendationType.PEST_CONTROL]: "bg-red-100 text-red-800",
-  [RecommendationType.HARVEST_TIMING]: "bg-indigo-100 text-indigo-800",
+  [RecommendationType.CROP_SWAP]: "bg-secondary text-secondary-foreground",
+  [RecommendationType.INTERVENTION]: "bg-accent/20 text-accent",
+  [RecommendationType.PLANTING_ADJUSTMENT]: "bg-primary/20 text-primary",
+  [RecommendationType.IRRIGATION_CHANGE]: "bg-secondary text-secondary-foreground",
+  [RecommendationType.FERTILIZER_APPLICATION]: "bg-secondary text-secondary-foreground",
+  [RecommendationType.PEST_CONTROL]: "bg-destructive/20 text-destructive",
+  [RecommendationType.HARVEST_TIMING]: "bg-accent/20 text-accent",
 };
 
 
@@ -36,7 +36,7 @@ export function RecentRecommendations({ farmId }: { farmId: number }) {
     <div className="space-y-6">
       {recommendations.map((rec) => {
         const Icon = recommendationIcons[rec.recommendationType] || Lightbulb;
-        const colorClass = recommendationColors[rec.recommendationType] || "bg-gray-100 text-gray-800";
+        const colorClass = recommendationColors[rec.recommendationType] || "bg-secondary text-secondary-foreground";
         const typeLabel = rec.recommendationType.replace(/_/g, ' ').toLowerCase();
 
         return (

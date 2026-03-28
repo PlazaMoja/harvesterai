@@ -20,8 +20,15 @@ function FarmDataView({ farmId }: { farmId: number }) {
   const [recommendations, setRecommendations] = useState<AdaptiveRecommendation[]>([]);
   const [seasonalPlan, setSeasonalPlan] = useState<string>("");
   const [isLoading, setIsLoading] = useState(true);
+  const [formattedProfit, setFormattedProfit] = useState<string | null>(null);
+  const [formattedYield, setFormattedYield] = useState<string | null>(null);
 
   useEffect(() => {
+    if (dashboardData) {
+      setFormattedProfit(dashboardData.expectedProfitZAR?.toLocaleString('en-ZA') ?? null);
+      setFormattedYield(dashboardData.predictedYieldTons?.toLocaleString('en-ZA') ?? null);
+    }
+
     const fetchAiData = async () => {
       if (!farm || !dashboardData) return;
 
@@ -81,7 +88,9 @@ function FarmDataView({ farmId }: { farmId: number }) {
             <span className="text-2xl text-primary">🇿🇦</span>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">R {dashboardData.expectedProfitZAR?.toLocaleString('en-ZA')}</div>
+            <div className="text-2xl font-bold h-8 flex items-center">
+              {formattedProfit ? `R ${formattedProfit}` : <Skeleton className="h-7 w-32" />}
+            </div>
             <p className="text-xs text-muted-foreground">
               Based on current yield predictions
             </p>
@@ -93,7 +102,9 @@ function FarmDataView({ farmId }: { farmId: number }) {
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="h-4 w-4 text-muted-foreground"><path d="M12 2v4M12 20v-4M20 12h-4M4 12h4M17.657 6.343l-2.828 2.829M9.172 14.828l-2.829 2.829M17.657 17.657l-2.829-2.829M9.172 9.172l-2.828-2.828"/></svg>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{dashboardData.predictedYieldTons?.toLocaleString('en-ZA')} tons</div>
+            <div className="text-2xl font-bold h-8 flex items-center">
+              {formattedYield ? `${formattedYield} tons` : <Skeleton className="h-7 w-24" />}
+            </div>
             <p className="text-xs text-muted-foreground">
               Across all recommended crops
             </p>

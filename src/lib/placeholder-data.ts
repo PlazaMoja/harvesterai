@@ -1,5 +1,5 @@
-import type { Farmer, Farm, DashboardOutput, AdaptiveRecommendation, YieldPrediction, ProvincialWeather } from '@/lib/types';
-import { Language, LiteracyLevel, SoilType, IrrigationMethod, RecommendationType, OverallRiskLevel } from '@/lib/types';
+import type { Farmer, Farm, DashboardOutput, AdaptiveRecommendation, YieldPrediction, ProvincialWeather, Crop, SoilData } from '@/lib/types';
+import { Language, LiteracyLevel, SoilType, IrrigationMethod, RecommendationType, OverallRiskLevel, CropCategory, FertilityLevel } from '@/lib/types';
 
 const thandiMokoena: Omit<Farmer, 'farms'> = {
   farmerId: 1,
@@ -87,7 +87,9 @@ export const mockYieldPredictions: Record<number, YieldPrediction[]> = {
     { predictionId: 306, farm: { ...farm1, farmer: mockFarmer }, crop: { cropId: 2, name: 'Soybeans' }, expectedYieldTons: 3.5, expectedProfitZAR: 29000, generatedAt: new Date().toISOString() },
   ],
   102: [
-    // Add data for farm 2 if needed
+    { predictionId: 307, farm: { ...farm2, farmer: mockFarmer }, crop: { cropId: 3, name: 'Potatoes' }, expectedYieldTons: 40, expectedProfitZAR: 200000, generatedAt: new Date(new Date().setMonth(new Date().getMonth() - 2)).toISOString() },
+    { predictionId: 308, farm: { ...farm2, farmer: mockFarmer }, crop: { cropId: 3, name: 'Potatoes' }, expectedYieldTons: 42, expectedProfitZAR: 210000, generatedAt: new Date(new Date().setMonth(new Date().getMonth() - 1)).toISOString() },
+    { predictionId: 309, farm: { ...farm2, farmer: mockFarmer }, crop: { cropId: 3, name: 'Potatoes' }, expectedYieldTons: 45, expectedProfitZAR: 225000, generatedAt: new Date().toISOString() },
   ]
 };
 
@@ -184,3 +186,22 @@ export const mockProvincialWeather: ProvincialWeather[] = [
     updatedAt: '2026-03-28',
   },
 ];
+
+export const mockCrops: Crop[] = [
+  { cropId: 1, name: 'Maize', category: CropCategory.GRAIN, typicalYieldPerHectare: 8, growthDurationDays: 120, image: 'https://picsum.photos/seed/maize/600/400' },
+  { cropId: 2, name: 'Soybeans', category: CropCategory.LEGUME, typicalYieldPerHectare: 3, growthDurationDays: 100, image: 'https://picsum.photos/seed/soybean/600/400' },
+  { cropId: 3, name: 'Potatoes', category: CropCategory.ROOT, typicalYieldPerHectare: 40, growthDurationDays: 90, image: 'https://picsum.photos/seed/potatoes/600/400' },
+  { cropId: 4, name: 'Wheat', category: CropCategory.GRAIN, typicalYieldPerHectare: 5, growthDurationDays: 150, image: 'https://picsum.photos/seed/wheat/600/400' },
+  { cropId: 5, name: 'Sunflowers', category: CropCategory.OILSEED, typicalYieldPerHectare: 2, growthDurationDays: 110, image: 'https://picsum.photos/seed/sunflower/600/400' },
+  { cropId: 6, name: 'Cabbage', category: CropCategory.VEGETABLE, typicalYieldPerHectare: 60, growthDurationDays: 70, image: 'https://picsum.photos/seed/cabbage/600/400' },
+];
+
+export const mockSoilData: Record<number, SoilData[]> = {
+    101: [
+        { soilDataId: 601, farm: { ...farm1, farmer: mockFarmer }, pH: 6.5, nitrogenLevel: 15, phosphorusLevel: 25, potassiumLevel: 30, organicCarbon: 2.1, fertilityLevel: FertilityLevel.HIGH, source: 'On-farm Sensor', fetchedAt: new Date(new Date().setMonth(new Date().getMonth() - 6)).toISOString() },
+        { soilDataId: 602, farm: { ...farm1, farmer: mockFarmer }, pH: 6.4, nitrogenLevel: 14, phosphorusLevel: 24, potassiumLevel: 28, organicCarbon: 2.0, fertilityLevel: FertilityLevel.MODERATE, source: 'Lab Test', fetchedAt: new Date(new Date().setMonth(new Date().getMonth() - 1)).toISOString() },
+    ],
+    102: [
+        { soilDataId: 603, farm: { ...farm2, farmer: mockFarmer }, pH: 5.8, nitrogenLevel: 12, phosphorusLevel: 20, potassiumLevel: 25, organicCarbon: 1.8, fertilityLevel: FertilityLevel.MODERATE, source: 'On-farm Sensor', fetchedAt: new Date(new Date().setMonth(new Date().getMonth() - 3)).toISOString() },
+    ],
+};

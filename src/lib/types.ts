@@ -60,6 +60,7 @@ export type Crop = {
   category?: CropCategory;
   typicalYieldPerHectare?: number;
   growthDurationDays?: number;
+  image?: string;
 };
 
 export enum CropCategory {

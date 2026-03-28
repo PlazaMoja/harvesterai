@@ -5,9 +5,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { mockProvincialWeather } from "@/lib/placeholder-data";
-import { Thermometer, CloudRain, Droplets, Wind, AlertTriangle } from "lucide-react";
+import { Thermometer, CloudRain, Droplets, Wind } from "lucide-react";
 import { format } from 'date-fns';
 
 export default function WeatherPage() {
@@ -21,14 +20,6 @@ export default function WeatherPage() {
           Live weather conditions across key agricultural provinces.
         </p>
       </div>
-
-      <Alert>
-        <AlertTriangle className="h-4 w-4" />
-        <AlertTitle>Demo Data</AlertTitle>
-        <AlertDescription>
-          Failed to load live weather. Showing demo data.
-        </AlertDescription>
-      </Alert>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {mockProvincialWeather.map((weather) => (

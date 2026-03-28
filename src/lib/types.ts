@@ -161,12 +161,12 @@ export enum OverallRiskLevel {
 }
 
 export type AdaptiveRecommendation = {
-  recommendationId: number;
-  farm: Farm;
-  crop?: Crop;
+  recommendationId?: number;
+  farm?: Farm;
+  cropName?: string;
   recommendationType: RecommendationType;
   reason: string;
-  generatedAt: string; // ISO DateTime
+  generatedAt?: string; // ISO DateTime
 };
 
 export enum RecommendationType {
@@ -192,11 +192,11 @@ export type FarmerFeedback = {
 export type DashboardOutput = {
   outputId: number;
   farm: Farm;
-  recommendedCrops?: Crop[];
+  recommendedCrops: Pick<Crop, 'cropId' | 'name'>[];
   predictedYieldTons?: number;
   expectedProfitZAR?: number;
-  climateAlerts?: string[];
-  pestWarnings?: string[];
+  climateAlerts: string[];
+  pestWarnings: string[];
   seasonalPlan?: string;
   generatedAt: string; // ISO DateTime
 };
@@ -208,6 +208,8 @@ export type DailyForecast = {
   rainfall: number;
   humidity: number;
   wind: number;
+  feelsLike?: number;
+  uvIndex?: number;
 };
 
 export type ProvincialWeather = {

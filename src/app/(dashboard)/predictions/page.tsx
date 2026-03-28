@@ -4,21 +4,81 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Overview } from "@/components/dashboard/overview";
 import { mockFarmer, mockRiskAssessment } from "@/lib/placeholder-data";
-import { AlertCircle, TrendingUp, ShieldAlert, BarChart, Bug, Wind } from "lucide-react";
+import { AlertCircle, TrendingUp, ShieldAlert, BarChart, Bug, Wind, BrainCircuit, Loader2 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { generateAdaptiveRecommendation } from "@/ai/flows/generate-adaptive-recommendation";
+import type { AdaptiveRecommendation } from "@/lib/types";
+import { RecentRecommendations } from "@/components/dashboard/recent-recommendations";
 
 export default function PredictionsPage() {
   const [activeTab, setActiveTab] = useState(mockFarmer.farms[0].farmId.toString());
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [showResultDialog, setShowResultDialog] = useState(false);
+  const [generatedRecommendations, setGeneratedRecommendations] = useState<AdaptiveRecommendation[]>([]);
+  const { toast } = useToast();
+
+  const handleGenerateClick = async () => {
+    const farmId = parseInt(activeTab);
+    const farm = mockFarmer.farms.find(f => f.farmId === farmId);
+    if (!farm) return;
+
+    setIsGenerating(true);
+    try {
+      const result = await generateAdaptiveRecommendation({
+        farmId: farm.farmId,
+        farmerLanguage: 'ENGLISH',
+        farmLocation: farm.location,
+        currentCrops: farm.currentCrops,
+        soilType: farm.soilType,
+        notes: "Farmer is requesting a fresh set of recommendations from the predictions page."
+      });
+      setGeneratedRecommendations(result);
+      setShowResultDialog(true);
+    } catch (error) {
+      console.error("Failed to generate recommendations", error);
+      toast({
+        variant: 'destructive',
+        title: "Generation Failed",
+        description: "Could not generate new recommendations. Please try again."
+      })
+    } finally {
+      setIsGenerating(false);
+    }
+  }
 
   return (
     <div className="flex-1 space-y-4">
-      <div className="space-y-2">
-        <h2 className="text-3xl font-bold tracking-tight font-headline">
-          Predictions & Assessments
-        </h2>
-        <p className="text-muted-foreground">
-          AI-driven forecasts and risk analysis for your farms.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="space-y-2">
+          <h2 className="text-3xl font-bold tracking-tight font-headline">
+            Predictions & Assessments
+          </h2>
+          <p className="text-muted-foreground">
+            AI-driven forecasts and risk analysis for your farms.
+          </p>
+        </div>
+        <Button onClick={handleGenerateClick} disabled={isGenerating}>
+          {isGenerating ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              Generating...
+            </>
+          ) : (
+             <>
+              <BrainCircuit className="mr-2 h-4 w-4" />
+              Generate New Recommendations
+            </>
+          )}
+        </Button>
       </div>
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
         <TabsList>
@@ -39,7 +99,7 @@ export default function PredictionsPage() {
                 <Card>
                   <CardHeader>
                     <CardTitle className="font-headline flex items-center gap-2"><TrendingUp />Yield Predictions</CardTitle>
-                     <CardDescription>Monthly yield and profit forecasts.</CardDescription>
+                     <CardDescription>Monthly yield and profit forecasts based on historical trends.</CardDescription>
                   </CardHeader>
                   <CardContent className="pl-2">
                     <Overview farmId={farm.farmId} />
@@ -83,6 +143,19 @@ export default function PredictionsPage() {
           );
         })}
       </Tabs>
+      <Dialog open={showResultDialog} onOpenChange={setShowResultDialog}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="font-headline">Fresh AI Recommendations</DialogTitle>
+            <DialogDescription>
+              Here are the latest AI-generated recommendations for the {mockFarmer.farms.find(f => f.farmId.toString() === activeTab)?.location.split(',')[0]} farm.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="py-4">
+            <RecentRecommendations recommendations={generatedRecommendations} />
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

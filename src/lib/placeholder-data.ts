@@ -1,4 +1,4 @@
-import type { Farmer, Farm, DashboardOutput, AdaptiveRecommendation, YieldPrediction, ProvincialWeather, Crop, SoilData } from '@/lib/types';
+import type { Farmer, Farm, DashboardOutput, AdaptiveRecommendation, YieldPrediction, ProvincialWeather, Crop, SoilData, DailyForecast } from '@/lib/types';
 import { Language, LiteracyLevel, SoilType, IrrigationMethod, RecommendationType, OverallRiskLevel, CropCategory, FertilityLevel } from '@/lib/types';
 
 const thandiMokoena: Omit<Farmer, 'farms'> = {
@@ -98,7 +98,7 @@ export const mockAdaptiveRecommendations: Record<number, AdaptiveRecommendation[
     {
       recommendationId: 401,
       farm: { ...farm1, farmer: mockFarmer },
-      crop: { cropId: 1, name: 'Maize' },
+      cropName: 'Maize',
       recommendationType: RecommendationType.INTERVENTION,
       reason: 'Based on the high risk of Fall Armyworm and the predicted heatwave, consider applying a biostimulant to improve crop resilience and prepare for early scouting.',
       generatedAt: new Date().toISOString(),
@@ -115,7 +115,7 @@ export const mockAdaptiveRecommendations: Record<number, AdaptiveRecommendation[
     {
       recommendationId: 403,
       farm: { ...farm2, farmer: mockFarmer },
-      crop: { cropId: 3, name: 'Potatoes' },
+      cropName: 'Potatoes',
       recommendationType: RecommendationType.PEST_CONTROL,
       reason: 'High humidity increases Late Blight risk. A preventative, systemic fungicide application is recommended within the next 7-10 days.',
       generatedAt: new Date().toISOString(),
@@ -158,72 +158,69 @@ const createForecastDates = () => {
 
 const forecastDates = createForecastDates();
 
+const create7DayForecast = (tempRange: [number, number], rainChance: number, windRange: [number, number], humidityRange: [number, number], uvRange: [number, number]): DailyForecast[] => {
+    const conditions: DailyForecast['condition'][] = ['Sunny', 'Partly Cloudy', 'Cloudy', 'Rainy'];
+    return forecastDates.map(date => {
+        const temp = Math.floor(Math.random() * (tempRange[1] - tempRange[0] + 1)) + tempRange[0];
+        return {
+            date: date,
+            condition: Math.random() < rainChance ? (Math.random() < 0.5 ? 'Rainy' : 'Cloudy') : (Math.random() < 0.5 ? 'Sunny' : 'Partly Cloudy'),
+            temperature: temp,
+            feelsLike: temp + Math.floor(Math.random() * 5) - 2,
+            rainfall: Math.random() < rainChance ? Math.floor(Math.random() * 15) : 0,
+            humidity: Math.floor(Math.random() * (humidityRange[1] - humidityRange[0] + 1)) + humidityRange[0],
+            wind: Math.floor(Math.random() * (windRange[1] - windRange[0] + 1)) + windRange[0],
+            uvIndex: Math.floor(Math.random() * (uvRange[1] - uvRange[0] + 1)) + uvRange[0],
+        }
+    });
+}
+
 export const mockProvincialWeather: ProvincialWeather[] = [
   {
     province: 'Gauteng',
     updatedAt: new Date('2026-03-28T10:00:00.000Z').toISOString(),
-    forecast: [
-      { date: forecastDates[0], condition: 'Partly Cloudy', temperature: 24, rainfall: 2, humidity: 60, wind: 15 },
-      { date: forecastDates[1], condition: 'Rainy', temperature: 22, rainfall: 10, humidity: 75, wind: 18 },
-      { date: forecastDates[2], condition: 'Sunny', temperature: 26, rainfall: 0, humidity: 55, wind: 12 },
-      { date: forecastDates[3], condition: 'Sunny', temperature: 27, rainfall: 0, humidity: 50, wind: 10 },
-      { date: forecastDates[4], condition: 'Partly Cloudy', temperature: 25, rainfall: 1, humidity: 58, wind: 14 },
-      { date: forecastDates[5], condition: 'Rainy', temperature: 23, rainfall: 8, humidity: 70, wind: 20 },
-      { date: forecastDates[6], condition: 'Cloudy', temperature: 22, rainfall: 4, humidity: 68, wind: 16 },
-    ],
+    forecast: create7DayForecast([18, 28], 0.4, [10, 25], [40, 70], [5, 8]),
   },
   {
     province: 'KwaZulu-Natal',
     updatedAt: new Date('2026-03-28T10:00:00.000Z').toISOString(),
-    forecast: [
-      { date: forecastDates[0], condition: 'Rainy', temperature: 27, rainfall: 15, humidity: 80, wind: 12 },
-      { date: forecastDates[1], condition: 'Rainy', temperature: 26, rainfall: 20, humidity: 85, wind: 15 },
-      { date: forecastDates[2], condition: 'Partly Cloudy', temperature: 28, rainfall: 5, humidity: 78, wind: 10 },
-      { date: forecastDates[3], condition: 'Sunny', temperature: 29, rainfall: 0, humidity: 72, wind: 8 },
-      { date: forecastDates[4], condition: 'Partly Cloudy', temperature: 28, rainfall: 2, humidity: 75, wind: 11 },
-      { date: forecastDates[5], condition: 'Rainy', temperature: 26, rainfall: 12, humidity: 82, wind: 14 },
-      { date: forecastDates[6], condition: 'Rainy', temperature: 25, rainfall: 18, humidity: 88, wind: 16 },
-    ],
+    forecast: create7DayForecast([22, 30], 0.6, [8, 20], [65, 85], [4, 7]),
   },
   {
     province: 'Western Cape',
     updatedAt: new Date('2026-03-28T10:00:00.000Z').toISOString(),
-    forecast: [
-      { date: forecastDates[0], condition: 'Sunny', temperature: 22, rainfall: 0, humidity: 50, wind: 25 },
-      { date: forecastDates[1], condition: 'Sunny', temperature: 23, rainfall: 0, humidity: 48, wind: 22 },
-      { date: forecastDates[2], condition: 'Partly Cloudy', temperature: 21, rainfall: 1, humidity: 55, wind: 18 },
-      { date: forecastDates[3], condition: 'Rainy', temperature: 19, rainfall: 8, humidity: 65, wind: 28 },
-      { date: forecastDates[4], condition: 'Rainy', temperature: 18, rainfall: 12, humidity: 70, wind: 30 },
-      { date: forecastDates[5], condition: 'Partly Cloudy', temperature: 20, rainfall: 3, humidity: 60, wind: 20 },
-      { date: forecastDates[6], condition: 'Sunny', temperature: 22, rainfall: 0, humidity: 52, wind: 15 },
-    ],
+    forecast: create7DayForecast([15, 24], 0.3, [15, 35], [50, 75], [3, 6]),
   },
-    {
+  {
     province: 'Free State',
     updatedAt: new Date('2026-03-28T10:00:00.000Z').toISOString(),
-    forecast: [
-      { date: forecastDates[0], condition: 'Sunny', temperature: 25, rainfall: 0, humidity: 45, wind: 20 },
-      { date: forecastDates[1], condition: 'Partly Cloudy', temperature: 24, rainfall: 1, humidity: 50, wind: 22 },
-      { date: forecastDates[2], condition: 'Sunny', temperature: 26, rainfall: 0, humidity: 42, wind: 18 },
-      { date: forecastDates[3], condition: 'Sunny', temperature: 28, rainfall: 0, humidity: 40, wind: 15 },
-      { date: forecastDates[4], condition: 'Cloudy', temperature: 26, rainfall: 3, humidity: 55, wind: 17 },
-      { date: forecastDates[5], condition: 'Rainy', temperature: 22, rainfall: 10, humidity: 65, wind: 25 },
-      { date: forecastDates[6], condition: 'Partly Cloudy', temperature: 23, rainfall: 2, humidity: 60, wind: 19 },
-    ],
+    forecast: create7DayForecast([16, 29], 0.3, [15, 30], [35, 60], [6, 9]),
   },
   {
     province: 'Eastern Cape',
     updatedAt: new Date('2026-03-28T10:00:00.000Z').toISOString(),
-    forecast: [
-        { date: forecastDates[0], condition: 'Partly Cloudy', temperature: 23, rainfall: 3, humidity: 70, wind: 14 },
-        { date: forecastDates[1], condition: 'Rainy', temperature: 21, rainfall: 12, humidity: 78, wind: 16 },
-        { date: forecastDates[2], condition: 'Partly Cloudy', temperature: 24, rainfall: 4, humidity: 72, wind: 12 },
-        { date: forecastDates[3], condition: 'Sunny', temperature: 25, rainfall: 0, humidity: 65, wind: 10 },
-        { date: forecastDates[4], condition: 'Sunny', temperature: 26, rainfall: 0, humidity: 62, wind: 11 },
-        { date: forecastDates[5], condition: 'Rainy', temperature: 22, rainfall: 9, humidity: 75, wind: 18 },
-        { date: forecastDates[6], condition: 'Cloudy', temperature: 21, rainfall: 6, humidity: 77, wind: 15 },
-    ],
+    forecast: create7DayForecast([18, 26], 0.5, [10, 28], [60, 80], [4, 7]),
   },
+  {
+    province: 'Limpopo',
+    updatedAt: new Date('2026-03-28T10:00:00.000Z').toISOString(),
+    forecast: create7DayForecast([20, 32], 0.2, [5, 20], [40, 65], [7, 10]),
+  },
+  {
+    province: 'Mpumalanga',
+    updatedAt: new Date('2026-03-28T10:00:00.000Z').toISOString(),
+    forecast: create7DayForecast([17, 27], 0.4, [8, 22], [55, 75], [5, 8]),
+  },
+  {
+    province: 'North West',
+    updatedAt: new Date('2026-03-28T10:00:00.000Z').toISOString(),
+    forecast: create7DayForecast([18, 31], 0.2, [15, 30], [30, 55], [7, 10]),
+  },
+  {
+    province: 'Northern Cape',
+    updatedAt: new Date('2026-03-28T10:00:00.000Z').toISOString(),
+    forecast: create7DayForecast([19, 35], 0.1, [10, 25], [20, 45], [8, 11]),
+  }
 ];
 
 export const mockCrops: Crop[] = [

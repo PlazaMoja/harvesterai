@@ -49,7 +49,7 @@ Predicted Yield: {{{predictedYieldTons}}} tons
 
 {{#if expectedProfitZAR}}
 Expected Profit: ZAR {{{expectedProfitZAR}}}
-{{/if शैक्षणिक}
+{{/if}}
 
 {{#if climateAlerts}}
 Climate Alerts:

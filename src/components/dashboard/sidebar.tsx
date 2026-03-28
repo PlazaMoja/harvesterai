@@ -19,9 +19,9 @@ import {
   MessageSquare,
   LifeBuoy,
   Settings,
+  FlaskConical,
 } from "lucide-react";
 import Link from "next/link";
-import { UserNav } from "./user-nav";
 import { Separator } from "../ui/separator";
 
 const menuItems = [
@@ -29,6 +29,7 @@ const menuItems = [
   { href: "/farmers", label: "Farmers", icon: Users },
   { href: "/farms", label: "Farms", icon: Tractor },
   { href: "/crops", label: "Crops", icon: Leaf },
+  { href: "/soil-analysis", label: "Soil Analysis", icon: FlaskConical },
   { href: "/data-portal", label: "Data Portal", icon: Database },
   { href: "/predictions", label: "Predictions", icon: BrainCircuit },
   { href: "/feedback", label: "Feedback", icon: MessageSquare },

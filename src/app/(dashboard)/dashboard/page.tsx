@@ -1,0 +1,147 @@
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Overview } from "@/components/dashboard/overview";
+import { RecentRecommendations } from "@/components/dashboard/recent-recommendations";
+import { mockFarmer, mockDashboardData, mockRiskAssessment } from "@/lib/placeholder-data";
+import { Badge } from "@/components/ui/badge";
+import { AlertCircle, Thermometer, CloudDrizzle, ShieldAlert, Bug } from "lucide-react";
+import { Progress } from "@/components/ui/progress";
+
+export default function DashboardPage() {
+  return (
+    <div className="flex-1 space-y-4">
+      <div className="flex items-center justify-between space-y-2">
+        <div>
+          <h2 className="text-3xl font-bold tracking-tight font-headline">
+            Welcome back, {mockFarmer.name.split(' ')[0]}!
+          </h2>
+          <p className="text-muted-foreground">
+            Here's an overview of your farms for the current season.
+          </p>
+        </div>
+      </div>
+      <Tabs defaultValue={mockFarmer.farms[0].farmId.toString()} className="space-y-4">
+        <TabsList>
+          {mockFarmer.farms.map((farm) => (
+            <TabsTrigger key={farm.farmId} value={farm.farmId.toString()}>
+              {farm.location.split(',')[0]} Farm
+            </TabsTrigger>
+          ))}
+        </TabsList>
+        {mockFarmer.farms.map((farm) => {
+          const dashboardData = mockDashboardData[farm.farmId];
+          const riskData = mockRiskAssessment[farm.farmId];
+
+          if (!dashboardData || !riskData) return null;
+
+          return (
+            <TabsContent key={farm.farmId} value={farm.farmId.toString()} className="space-y-4">
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                <Card>
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Expected Profit</CardTitle>
+                     <span className="text-2xl text-primary">🇿🇦</span>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">R {dashboardData.expectedProfitZAR?.toLocaleString('en-ZA')}</div>
+                    <p className="text-xs text-muted-foreground">
+                      Based on current yield predictions
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Predicted Yield</CardTitle>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" className="h-4 w-4 text-muted-foreground"><path d="M12 2v4M12 20v-4M20 12h-4M4 12h4M17.657 6.343l-2.828 2.829M9.172 14.828l-2.829 2.829M17.657 17.657l-2.829-2.829M9.172 9.172l-2.828-2.828"/></svg>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">{dashboardData.predictedYieldTons?.toLocaleString('en-ZA')} tons</div>
+                     <p className="text-xs text-muted-foreground">
+                      Across all recommended crops
+                    </p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Overall Risk</CardTitle>
+                    <AlertCircle className="h-4 w-4 text-muted-foreground" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">{riskData.overallRiskLevel}</div>
+                    <p className="text-xs text-muted-foreground">
+                       Drought: {riskData.droughtProbability * 100}%, Pests: {riskData.pestProbability * 100}%
+                    </p>
+                  </CardContent>
+                </Card>
+                 <Card>
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium">Active Alerts</CardTitle>
+                    <Badge variant="destructive" className="px-2 py-0.5 text-xs">{dashboardData.climateAlerts.length + dashboardData.pestWarnings.length}</Badge>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold">{(dashboardData.climateAlerts.length > 0) ? "Climate & Pest" : "None"}</div>
+                     <p className="text-xs text-muted-foreground">
+                      Review warnings and recommendations
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+              <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+                <Card className="lg:col-span-4">
+                  <CardHeader>
+                    <CardTitle className="font-headline">Yield & Profit Overview</CardTitle>
+                  </CardHeader>
+                  <CardContent className="pl-2">
+                    <Overview farmId={farm.farmId} />
+                  </CardContent>
+                </Card>
+                <Card className="lg:col-span-3">
+                  <CardHeader>
+                    <CardTitle className="font-headline">AI Recommendations</CardTitle>
+                    <CardDescription>
+                      Top actionable insights for your farm.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <RecentRecommendations farmId={farm.farmId} />
+                  </CardContent>
+                </Card>
+                 <Card className="lg:col-span-3">
+                  <CardHeader>
+                    <CardTitle className="font-headline flex items-center gap-2"><AlertCircle className="text-destructive"/>Alerts & Warnings</CardTitle>
+                    <CardDescription>Immediate items requiring your attention.</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                     <div>
+                        <h4 className="font-semibold mb-2 flex items-center gap-2"><Thermometer className="text-red-500" />Climate Alerts</h4>
+                        <ul className="space-y-2 text-sm text-muted-foreground">
+                           {dashboardData.climateAlerts.map((alert, i) => <li key={i} className="flex items-start gap-2"><CloudDrizzle className="w-4 h-4 mt-0.5 shrink-0"/><span>{alert}</span></li>)}
+                        </ul>
+                     </div>
+                     <div>
+                        <h4 className="font-semibold mb-2 flex items-center gap-2"><Bug className="text-amber-600"/>Pest & Disease Warnings</h4>
+                         <ul className="space-y-2 text-sm text-muted-foreground">
+                           {dashboardData.pestWarnings.map((warning, i) => <li key={i} className="flex items-start gap-2"><ShieldAlert className="w-4 h-4 mt-0.5 shrink-0"/><span>{warning}</span></li>)}
+                        </ul>
+                     </div>
+                  </CardContent>
+                </Card>
+                 <Card className="lg:col-span-4">
+                  <CardHeader>
+                    <CardTitle className="font-headline">Seasonal Plan</CardTitle>
+                    <CardDescription>A summary of your operational strategy for this season.</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-foreground/90 leading-relaxed">
+                        {dashboardData.seasonalPlan}
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+          );
+        })}
+      </Tabs>
+    </div>
+  );
+}

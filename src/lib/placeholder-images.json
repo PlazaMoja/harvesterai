@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "farm-view",
+      "description": "A beautiful lush green farm field under a blue sky.",
+      "imageUrl": "https://picsum.photos/seed/farm1/1200/800",
+      "imageHint": "farm field"
+    },
+    {
+      "id": "corn-field",
+      "description": "A close up of a corn field ready for harvest.",
+      "imageUrl": "https://picsum.photos/seed/corn/600/400",
+      "imageHint": "corn crop"
+    },
+    {
+      "id": "wheat-field",
+      "description": "A golden wheat field under the sun.",
+      "imageUrl": "https://picsum.photos/seed/wheat/600/400",
+      "imageHint": "wheat field"
+    },
+    {
+      "id": "irrigation-system",
+      "description": "A sprinkler irrigation system watering a field.",
+      "imageUrl": "https://picsum.photos/seed/irrigation/600/400",
+      "imageHint": "irrigation system"
+    },
+    {
+      "id": "farmer-portrait",
+      "description": "Portrait of a friendly farmer.",
+      "imageUrl": "https://picsum.photos/seed/farmer1/200/200",
+      "imageHint": "farmer portrait"
+    },
+    {
+      "id": "tractor-field",
+      "description": "A tractor working in a farm field.",
+      "imageUrl": "https://picsum.photos/seed/tractor/600/400",
+      "imageHint": "tractor field"
+    }
+  ]
 }
